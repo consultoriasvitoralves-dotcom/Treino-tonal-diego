@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Diego Silva – Protocolo de Treino | Vitor Alves Mentoria 40+</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f1117;
+  --bg-card: #181a20;
+  --bg-card-alt: #1e2028;
+  --border: rgba(255,255,255,0.06);
+  --border-light: rgba(255,255,255,0.1);
+  --text: #f0f0f5;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  --accent: #f97316;
+  --accent-glow: rgba(249,115,22,0.15);
+  --accent-blue: #3b82f6;
+  --accent-green: #22c55e;
+  --accent-purple: #a855f7;
+  --accent-yellow: #eab308;
+  --accent-cyan: #06b6d4;
+  --radius: 16px;
+  --radius-sm: 12px;
+  --radius-xs: 8px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 90px;
+  overflow-x: hidden;
+}
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:rgba(255,255,255,0.1); border-radius:2px; }
+
+/* HEADER */
+.header {
+  position: sticky; top:0; z-index:100;
+  background: rgba(15,17,23,0.92);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 20px;
+  display: flex; align-items:center; justify-content:space-between;
+}
+.header-brand { display:flex; align-items:center; gap:12px; }
+.va-logo {
+  width:40px; height:40px;
+  background: linear-gradient(135deg, var(--accent), #fb923c);
+  border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  font-weight:900; font-size:16px; color:#fff; letter-spacing:1px;
+  box-shadow: 0 4px 16px rgba(249,115,22,0.3);
+}
+.header-text { display:flex; flex-direction:column; }
+.header-text .brand-name { font-weight:800; font-size:14px; letter-spacing:0.5px; }
+.header-text .brand-sub { font-size:11px; color:var(--accent); font-weight:600; }
+.header-badge {
+  background:var(--bg-card); border:1px solid var(--border);
+  padding:6px 14px; border-radius:20px;
+  font-size:11px; color:var(--text-secondary); font-weight:500;
+}
+
+/* HERO */
+.hero { padding:32px 20px 24px; text-align:center; }
+.hero-label {
+  display:inline-block;
+  background:var(--accent-glow); color:var(--accent);
+  font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase;
+  padding:6px 16px; border-radius:20px; margin-bottom:16px;
+}
+.hero h1 { font-size:32px; font-weight:900; letter-spacing:-0.5px; margin-bottom:6px; }
+.hero .subtitle { color:var(--text-secondary); font-size:14px; }
+
+/* STATS ROW */
+.stats-row {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:10px; padding:0 20px; margin-bottom:28px;
+}
+.stat-box {
+  background:var(--bg-card); border:1px solid var(--border);
+  border-radius:var(--radius-sm); padding:16px 12px; text-align:center;
+}
+.stat-box .stat-val { font-size:24px; font-weight:900; line-height:1; }
+.stat-box .stat-val span { font-size:14px; color:var(--text-muted); }
+.stat-box .stat-label { font-size:11px; color:var(--text-muted); margin-top:4px; font-weight:500; }
+
+/* CONTENT */
+.content { padding:0 20px; }
+.section { display:none; }
+.section.active { display:block; animation: fadeIn 0.35s ease; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+/* SECTION HEADER */
+.section-header { display:flex; align-items:center; gap:12px; margin-bottom:6px; }
+.section-icon {
+  width:40px; height:40px; border-radius:var(--radius-xs);
+  display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;
+}
+.section-icon.orange { background:var(--accent-glow); }
+.section-icon.blue { background:rgba(59,130,246,0.12); }
+.section-icon.green { background:rgba(34,197,94,0.12); }
+.section-icon.purple { background:rgba(168,85,247,0.12); }
+.section-icon.cyan { background:rgba(6,182,212,0.12); }
+.section-title { font-size:20px; font-weight:800; letter-spacing:-0.3px; }
+.section-subtitle { font-size:12px; color:var(--text-muted); margin-bottom:20px; padding-left:52px; }
+
+/* CARDS */
+.card {
+  background:var(--bg-card); border:1px solid var(--border);
+  border-radius:var(--radius); padding:20px; margin-bottom:14px;
+}
+.card-title {
+  font-size:13px; font-weight:700; text-transform:uppercase;
+  letter-spacing:0.8px; color:var(--text-secondary); margin-bottom:14px;
+  display:flex; align-items:center; gap:8px;
+}
+
+/* WEEK GRID */
+.week-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin-bottom:20px; }
+.week-day {
+  background:var(--bg-card); border:1px solid var(--border);
+  border-radius:var(--radius-xs); padding:12px 4px; text-align:center;
+}
+.week-day .wd-name { font-size:10px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; }
+.week-day .wd-type { font-size:12px; font-weight:800; margin-bottom:2px; }
+.week-day .wd-detail { font-size:9px; color:var(--text-muted); font-weight:500; }
+.week-day.train { border-color:rgba(249,115,22,0.3); background:linear-gradient(135deg,rgba(249,115,22,0.06),var(--bg-card)); }
+.week-day.train .wd-type { color:var(--accent); }
+.week-day.rest { opacity:0.5; }
+
+/* HIIT BLOCK */
+.hiit-block {
+  background:linear-gradient(135deg,rgba(249,115,22,0.08),var(--bg-card));
+  border:1px solid rgba(249,115,22,0.2);
+  border-radius:var(--radius); padding:20px; margin-bottom:16px;
+  position:relative; overflow:hidden;
+}
+.hiit-block::after {
+  content:''; position:absolute; top:-30px; right:-30px;
+  width:100px; height:100px; background:var(--accent);
+  border-radius:50%; filter:blur(50px); opacity:0.12; pointer-events:none;
+}
+.hiit-badge {
+  display:inline-flex; align-items:center; gap:6px;
+  background:rgba(249,115,22,0.15); color:var(--accent);
+  padding:4px 12px; border-radius:20px;
+  font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:10px;
+}
+.hiit-title { font-size:17px; font-weight:800; margin-bottom:6px; }
+.hiit-desc { font-size:12px; color:var(--text-secondary); margin-bottom:14px; }
+.hiit-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.hiit-step {
+  background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05);
+  border-radius:var(--radius-xs); padding:12px 8px; text-align:center;
+}
+.hiit-step .hs-phase { font-size:9px; font-weight:700; color:var(--accent); letter-spacing:1px; text-transform:uppercase; margin-bottom:4px; }
+.hiit-step .hs-val { font-size:20px; font-weight:900; line-height:1; }
+.hiit-step .hs-label { font-size:9px; color:var(--text-muted); margin-top:4px; line-height:1.3; }
+
+/* EXERCISE LIST */
+.exercise-list { display:flex; flex-direction:column; gap:8px; }
+.exercise-item {
+  background:var(--bg-card); border:1px solid var(--border);
+  border-radius:var(--radius-sm); padding:16px;
+  display:grid; grid-template-columns:36px 1fr auto; gap:14px; align-items:center;
+  transition:all 0.2s;
+}
+.exercise-item:hover { border-color:var(--border-light); background:var(--bg-card-alt); }
+.ex-num {
+  width:36px; height:36px; border-radius:var(--radius-xs);
+  display:flex; align-items:center; justify-content:center;
+  font-size:12px; font-weight:800; flex-shrink:0;
+}
+.ex-num.push { background:rgba(59,130,246,0.12); color:var(--accent-blue); }
+.ex-num.pull { background:rgba(34,197,94,0.12); color:var(--accent-green); }
+.ex-num.legs { background:rgba(168,85,247,0.12); color:var(--accent-purple); }
+.ex-num.core { background:rgba(234,179,8,0.12); color:var(--accent-yellow); }
+.ex-info .ex-name { font-size:14px; font-weight:700; margin-bottom:2px; }
+.ex-info .ex-muscle { font-size:11px; color:var(--text-muted); }
+.ex-badge {
+  display:inline-block; font-size:9px; font-weight:700; text-transform:uppercase;
+  letter-spacing:0.8px; padding:2px 8px; border-radius:10px; margin-top:4px;
+}
+.ex-badge.push-b { background:rgba(59,130,246,0.12); color:var(--accent-blue); }
+.ex-badge.pull-b { background:rgba(34,197,94,0.12); color:var(--accent-green); }
+.ex-badge.legs-b { background:rgba(168,85,247,0.12); color:var(--accent-purple); }
+.ex-badge.core-b { background:rgba(234,179,8,0.12); color:var(--accent-yellow); }
+.ex-details { text-align:right; font-size:12px; color:var(--text-secondary); line-height:1.7; white-space:nowrap; }
+.ex-details strong { color:var(--text); font-weight:700; }
+
+/* CONFIG */
+.config-grid { display:flex; flex-direction:column; gap:12px; }
+.config-item { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-sm); padding:18px; }
+.config-item .ci-header { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.config-item .ci-num {
+  width:28px; height:28px; border-radius:50%;
+  background:var(--accent-glow); color:var(--accent);
+  font-size:12px; font-weight:800;
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.config-item .ci-title { font-size:14px; font-weight:700; }
+.config-item .ci-body { font-size:13px; color:var(--text-secondary); line-height:1.7; padding-left:38px; }
+.config-item .ci-body code {
+  background:rgba(249,115,22,0.1); color:var(--accent);
+  padding:2px 7px; border-radius:4px; font-size:12px; font-family:'Inter',monospace; font-weight:600;
+}
+
+/* MODES */
+.modes-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:16px; }
+.mode-card {
+  background:var(--bg-card-alt); border:1px solid var(--border);
+  border-radius:var(--radius-sm); padding:16px; text-align:center;
+}
+.mode-card .mode-icon { font-size:24px; margin-bottom:8px; }
+.mode-card .mode-name { font-size:13px; font-weight:800; margin-bottom:4px; }
+.mode-card .mode-desc { font-size:11px; color:var(--text-muted); line-height:1.5; }
+.mode-card .mode-use { font-size:10px; color:var(--accent); font-weight:600; margin-top:8px; }
+
+/* NOTES */
+.notes-row { display:grid; grid-template-columns:1fr; gap:10px; margin-top:16px; }
+.note-card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-sm); padding:16px; }
+.note-card .note-title { font-size:13px; font-weight:700; margin-bottom:6px; display:flex; align-items:center; gap:8px; }
+.note-card .note-body { font-size:12px; color:var(--text-secondary); line-height:1.7; }
+.note-card .note-body strong { color:var(--text); }
+
+/* FOOTER */
+.footer { text-align:center; padding:40px 20px 24px; border-top:1px solid var(--border); margin-top:40px; }
+.footer .va-logo-sm {
+  width:36px; height:36px;
+  background:linear-gradient(135deg,var(--accent),#fb923c);
+  border-radius:8px; display:inline-flex; align-items:center; justify-content:center;
+  font-weight:900; font-size:14px; color:#fff; margin-bottom:12px;
+}
+.footer .footer-brand { font-size:14px; font-weight:800; }
+.footer .footer-sub { font-size:12px; color:var(--accent); font-weight:600; margin-bottom:8px; }
+.footer .footer-desc { font-size:11px; color:var(--text-muted); margin-bottom:4px; }
+
+/* BOTTOM NAV */
+.bottom-nav {
+  position:fixed; bottom:0; left:0; right:0; z-index:200;
+  background:rgba(15,17,23,0.95);
+  backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px);
+  border-top:1px solid var(--border);
+  display:flex; justify-content:space-around;
+  padding:8px 8px calc(8px + env(safe-area-inset-bottom));
+}
+.nav-item {
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+  padding:6px 10px; border-radius:var(--radius-xs);
+  cursor:pointer; transition:all 0.2s; border:none; background:none;
+  font-family:inherit; min-width:56px;
+}
+.nav-item .nav-icon { font-size:20px; opacity:0.5; transition:all 0.2s; }
+.nav-item .nav-label { font-size:9px; font-weight:600; color:var(--text-muted); letter-spacing:0.3px; transition:all 0.2s; }
+.nav-item.active .nav-icon { opacity:1; }
+.nav-item.active .nav-label { color:var(--accent); }
+.nav-item.active { background:var(--accent-glow); }
+
+/* RESPONSIVE */
+@media(max-width:480px){
+  .stats-row{grid-template-columns:repeat(2,1fr);}
+  .week-grid{grid-template-columns:repeat(4,1fr);}
+  .hiit-steps{grid-template-columns:repeat(2,1fr);}
+  .modes-grid{grid-template-columns:1fr;}
+  .exercise-item{grid-template-columns:32px 1fr;}
+  .exercise-item .ex-details{grid-column:1/-1;text-align:left;padding-left:46px;}
+}
+@media(min-width:768px){
+  .content{max-width:720px;margin:0 auto;}
+  .stats-row{max-width:720px;margin-left:auto;margin-right:auto;}
+  .hero{max-width:720px;margin-left:auto;margin-right:auto;}
+  .notes-row{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-brand">
+    <div class="va-logo">VA</div>
+    <div class="header-text">
+      <div class="brand-name">VITOR ALVES</div>
+      <div class="brand-sub">MENTORIA 40+</div>
+    </div>
+  </div>
+  <div class="header-badge">Protocolo Exclusivo</div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">Protocolo de Treino Tonal</div>
+  <h1>Diego Silva</h1>
+  <p class="subtitle">Força & Recomposição Corporal · Tonal Home Gym</p>
+</div>
+
+<!-- STATS -->
+<div class="stats-row">
+  <div class="stat-box">
+    <div class="stat-val">98<span>kg</span></div>
+    <div class="stat-label">Atual</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-val">86<span>kg</span></div>
+    <div class="stat-label">Meta Jun</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-val">41</div>
+    <div class="stat-label">Idade</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-val">174<span>cm</span></div>
+    <div class="stat-label">Altura</div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- TAB: OVERVIEW -->
+  <div id="tab-overview" class="section active">
+    <div class="section-header">
+      <div class="section-icon orange">📊</div>
+      <div class="section-title">Visão Geral</div>
+    </div>
+    <div class="section-subtitle">Divisão semanal Push/Pull + HIIT pré-treino</div>
+
+    <div class="card">
+      <div class="card-title">📅 Semana Típica</div>
+      <div class="week-grid">
+        <div class="week-day train"><div class="wd-name">SEG</div><div class="wd-type">PUSH</div><div class="wd-detail">Treino A</div></div>
+        <div class="week-day train"><div class="wd-name">TER</div><div class="wd-type">PULL</div><div class="wd-detail">Treino B</div></div>
+        <div class="week-day rest"><div class="wd-name">QUA</div><div class="wd-type">Rest</div><div class="wd-detail">Igreja</div></div>
+        <div class="week-day train"><div class="wd-name">QUI</div><div class="wd-type">PUSH</div><div class="wd-detail">Treino A</div></div>
+        <div class="week-day train"><div class="wd-name">SEX</div><div class="wd-type">PULL</div><div class="wd-detail">Treino B</div></div>
+        <div class="week-day rest"><div class="wd-name">SÁB</div><div class="wd-type">Rest</div><div class="wd-detail">Igreja</div></div>
+        <div class="week-day rest"><div class="wd-name">DOM</div><div class="wd-type">Rest</div><div class="wd-detail">Descanso</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⏰ Duração por Sessão</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+        <div style="background:var(--bg-card-alt);border:1px solid var(--border);border-radius:var(--radius-xs);padding:14px;text-align:center;">
+          <div style="font-size:22px;font-weight:900;color:var(--accent);">15<span style="font-size:12px;color:var(--text-muted)"> min</span></div>
+          <div style="font-size:10px;color:var(--text-muted);margin-top:4px;">HIIT Esteira</div>
+        </div>
+        <div style="background:var(--bg-card-alt);border:1px solid var(--border);border-radius:var(--radius-xs);padding:14px;text-align:center;">
+          <div style="font-size:22px;font-weight:900;color:var(--accent-blue);">35<span style="font-size:12px;color:var(--text-muted)"> min</span></div>
+          <div style="font-size:10px;color:var(--text-muted);margin-top:4px;">Tonal Força</div>
+        </div>
+        <div style="background:var(--bg-card-alt);border:1px solid var(--border);border-radius:var(--radius-xs);padding:14px;text-align:center;">
+          <div style="font-size:22px;font-weight:900;color:var(--accent-green);">~50<span style="font-size:12px;color:var(--text-muted)"> min</span></div>
+          <div style="font-size:10px;color:var(--text-muted);margin-top:4px;">Total Sessão</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🏗️ Estrutura de Cada Treino</div>
+      <div style="font-size:13px;color:var(--text-secondary);line-height:1.8;">
+        <strong style="color:var(--accent);">1.</strong> HIIT intervalado na esteira (15 min) — ativa metabolismo<br>
+        <strong style="color:var(--accent);">2.</strong> 5 exercícios principais no grupo alvo (Push ou Pull)<br>
+        <strong style="color:var(--accent);">3.</strong> 1 exercício de perna (Goblet Squat ou RDL)<br>
+        <strong style="color:var(--accent);">4.</strong> 1 exercício de core (Crunch ou Chop)
+      </div>
+    </div>
+
+    <div class="notes-row">
+      <div class="note-card">
+        <div class="note-title">⛪ Dias de Igreja (QUA & SÁB)</div>
+        <div class="note-body">Dias de descanso alinhados com os cultos. Nos dias que chegar tarde com fome: <strong>ovos mexidos + abacate</strong> (5 min) ou <strong>carne moída pré-cozida</strong>. Evite pão e carboidratos simples à noite.</div>
+      </div>
+      <div class="note-card">
+        <div class="note-title">📈 Progressão de Carga</div>
+        <div class="note-body">A Tonal registra tudo via <strong>Strength Score</strong>. Meta: aumentar 5-10% a cada 4 semanas. Semanas 1-2 use Smart Weight. A partir da semana 3, ajuste manualmente.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: PUSH -->
+  <div id="tab-push" class="section">
+    <div class="section-header">
+      <div class="section-icon blue">🅰️</div>
+      <div class="section-title">Treino A — Push Day</div>
+    </div>
+    <div class="section-subtitle">Peito · Ombro · Tríceps + Perna & Core</div>
+
+    <div class="hiit-block">
+      <div class="hiit-badge">🏃 PRÉ-TREINO ESTEIRA</div>
+      <div class="hiit-title">HIIT Intervalado — 15 min</div>
+      <div class="hiit-desc">Elevar FC, ativar metabolismo e iniciar a queima de gordura antes do treino de força.</div>
+      <div class="hiit-steps">
+        <div class="hiit-step"><div class="hs-phase">Fase 1</div><div class="hs-val">3 min</div><div class="hs-label">Walk 5.0 km/h</div></div>
+        <div class="hiit-step"><div class="hs-phase">Fase 2</div><div class="hs-val">8×</div><div class="hs-label">30s sprint 10-12 km/h + 30s walk</div></div>
+        <div class="hiit-step"><div class="hs-phase">Fase 3</div><div class="hs-val">2 min</div><div class="hs-label">Cool-down 4.5 km/h</div></div>
+        <div class="hiit-step"><div class="hs-phase">Inclinação</div><div class="hs-val">3-5%</div><div class="hs-label">Durante sprints</div></div>
+      </div>
+    </div>
+
+    <div class="card-title" style="padding:0 0 8px;">💪 EXERCÍCIOS NA TONAL</div>
+    <div class="exercise-list">
+      <div class="exercise-item">
+        <div class="ex-num push">A1</div>
+        <div class="ex-info"><div class="ex-name">Bench Press</div><div class="ex-muscle">Peitoral maior</div><span class="ex-badge push-b">Push</span></div>
+        <div class="ex-details"><strong>4</strong> × <strong>8-10</strong><br>Cadência: 3-1-2<br>Descanso: 90s</div>
+      </div>
+      <div class="exercise-item">
+        <div class="ex-num push">A2</div>
+        <div class="ex-info"><div class="ex-name">Overhead Press</div><div class="ex-muscle">Deltóide anterior e medial</div><span class="ex-badge push-b">Push</span></div>
+        <div class="ex-details"><strong>4</strong> × <strong>8-10</strong><br>Cadência: 3-1-2<br>Descanso: 90s</div>
+      </div>
+      <div class="exercise-item">
+        <div class="ex-num push">A3</div>
+        <div class="ex-info"><div class="ex-name">Incline Chest Press</div><div class="ex-muscle">Peitoral superior</div><span class="ex-badge push-b">Push</span></div>
+        <div class="ex-details"><strong>3</strong> × <strong>10-12</strong><br>Cadência: 2-1-2<br>Descanso: 60s</div>
+      </div>
+      <div class="exercise-item">
+        <div class="ex-num push">A4</div>
+        <div class="ex-info"><div class="ex-name">Lateral Raise</div><div class="ex-muscle">Deltóide lateral</div><span class="ex-badge push-b">Push</span></div>
+        <div class="ex-details"><strong>3</strong> × <strong>12-15</strong><br>Cadência: 2-1-3<br>Descanso: 45s</div>
+      </div>
+      <div class="exercise-item">
+        <div class="ex-num push">A5</div>
+        <div class="ex-info"><div class="ex-name">Tricep Pushdown</div><div class="ex-muscle">Tríceps braquial</div><span class="ex-badge push-b">Push</span></div>
+        <div class="ex-details"><strong>3</strong> × <strong>10-12</strong><br>Cadência: 2-1-2<br>Descanso: 45s</div>
+      </div>
+      <div class="exercise-item">
+        <div class="ex-num legs">B1</div>
+        <div class="ex-info"><div class="ex-name">Goblet Squat</div><div class="ex-muscle">Quadríceps + Glúteo</div><span class="ex-badge legs-b">Perna</span></div>
+        <div class="ex-details"><strong>3</strong> × <strong>12</strong><br>Cadência: 3-1-2<br>Descanso: 60s</div>
+      </div>
+      <div class="exercise-item">
+        <div class="ex-num core">B2</div>
+        <div class="ex-info"><div class="ex-name">Resisted Crunch</div><div class="ex-muscle">Reto abdominal</div><span class="ex-badge core-b">Core</span></div>
+        <div class="ex-details"><strong>3</strong> × <strong>15</strong><br>Cadência: 2-1-2<br>Descanso: 30s</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: PULL -->
+  <div id="tab-pull" class="section">
+    <div class="section-header">
+      <div class="section-icon green">🅱️</div>
+      <div class="section-title">Treino B — Pull Day</div>
+    </div>
+    <div class="section-subtitle">Costas · Bíceps · Posterior + Perna & Core</div>
+
+    <div class="hiit-block">
+      <div class="hiit-badge">🏃 PRÉ-TREINO ESTEIRA</div>
+      <div class="hiit-title">HIIT Intervalado — 15 min</div>
+      <div class="hiit-desc">Mesmo protocolo do Push Day. Consistência na esteira em todas as sessões.</div>
+      <div class="hiit-steps">
+        <div class="hiit-step"><div class="hs-phase">Fase 1</div><div class="hs-val">3 min</div><div class="hs-label">Walk 5.0 km/h</div></div>
+        <div class="hiit-step"><div class="hs-phase">Fase 2</div><div class="hs-val">8×</div><div class="hs-label">30s sprint 10-12 km/h + 30s walk</div></div>
+        <div class="hiit-step"><div class="hs-phase">Fase 3</div><div class="hs-val">2 min</div><div class="hs-label">Cool-down 4.5 km/h</div></div>
+        <div class="hiit-step"><div class="hs-phase">Inclinação</div><div class="hs-val">3-5%</div><div class="hs-label">Durante sprints</div></div>
+      </div>
+    </div>
+
+    <div class="card-title" style="padding:0 0 8px;">💪 EXERCÍCIOS NA TONAL</div>
+    <div class="exercise-list">
+      <div class="exercise-item">
+        <div class="ex-num pull">A1</div>
+        <div class="ex-info"><div class="ex-name">Lat Pulldown</div><div class="ex-muscle">Latíssimo do dorso</div><span class="ex-badge pull-b">Pull</span></div>
+        <div class="ex-details"><strong>4</strong> × <strong>8-10</strong><br>Cadência: 3-1-2<br>Descanso: 90s</div>
+      </div>
+      <div class="exercise-item">
+        <div class="ex-num pull">A2</div>
+        <div class="ex-info"><div class="ex-name">Barbell Row</div><div class="ex-muscle">Dorsal médio + Rombóides</div><span class="ex-badge pull-b">Pull</span></div>
+        <div class="ex-details"><strong>4</strong> × <strong>8-10</strong><br>Cadência: 3-1-2<br>Descanso: 90s</div>
+      </div>
+      <div class="exercise-item">
+        <div class="ex-num pull">A3</div>
+        <div class="ex-info"><div class="ex-name">Face Pull</div><div class="ex-muscle">Deltóide posterior + Rotadores</div><span class="ex-badge pull-b">Pull</span></div>
+        <div class="ex-details"><strong>3</strong> × <strong>12-15</strong><br>Cadência: 2-1-3<br>Descanso: 45s</div>
+      </div>
+      <div class="exercise-item">
+        <div class="ex-num pull">A4</div>
+        <div class="ex-info"><div class="ex-name">Reverse Fly</div><div class="ex-muscle">Deltóide posterior</div><span class="ex-badge pull-b">Pull</span></div>
+        <div class="ex-details"><strong>3</strong> × <strong>12-15</strong><br>Cadência: 2-1-3<br>Descanso: 45s</div>
+      </div>
+      <div class="exercise-item">
+        <div class="ex-num pull">A5</div>
+        <div class="ex-info"><div class="ex-name">Bicep Curl</div><div class="ex-muscle">Bíceps braquial</div><span class="ex-badge pull-b">Pull</span></div>
+        <div class="ex-details"><strong>3</strong> × <strong>10-12</strong><br>Cadência: 2-1-2<br>Descanso: 45s</div>
+      </div>
+      <div class="exercise-item">
+        <div class="ex-num legs">B1</div>
+        <div class="ex-info"><div class="ex-name">Romanian Deadlift (RDL)</div><div class="ex-muscle">Posterior de coxa + Glúteo</div><span class="ex-badge legs-b">Perna</span></div>
+        <div class="ex-details"><strong>3</strong> × <strong>10-12</strong><br>Cadência: 3-1-2<br>Descanso: 60s</div>
+      </div>
+      <div class="exercise-item">
+        <div class="ex-num core">B2</div>
+        <div class="ex-info"><div class="ex-name">Chop (Anti-Rotation)</div><div class="ex-muscle">Oblíquos + Estabilizadores</div><span class="ex-badge core-b">Core</span></div>
+        <div class="ex-details"><strong>3</strong> × <strong>12/lado</strong><br>Cadência: 2-1-2<br>Descanso: 30s</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: CONFIG -->
+  <div id="tab-config" class="section">
+    <div class="section-header">
+      <div class="section-icon cyan">⚙️</div>
+      <div class="section-title">Configuração Tonal</div>
+    </div>
+    <div class="section-subtitle">Como programar cada exercício na máquina</div>
+
+    <div class="config-grid">
+      <div class="config-item">
+        <div class="ci-header"><div class="ci-num">1</div><div class="ci-title">Criar Workout Personalizado</div></div>
+        <div class="ci-body">Na tela inicial → <code>Programs</code> → <code>Custom Workout</code> → <code>Create New</code>. Nomeie como <strong>"Push A – VA"</strong> e <strong>"Pull B – VA"</strong>. Assim você acessa rapidamente sem reconfigurar.</div>
+      </div>
+      <div class="config-item">
+        <div class="ci-header"><div class="ci-num">2</div><div class="ci-title">Encontrar os Exercícios</div></div>
+        <div class="ci-body">Use a busca pelo <strong>nome exato em inglês</strong> listado nas abas Push e Pull (ex: <code>Bench Press</code>, <code>Lat Pulldown</code>, <code>Romanian Deadlift</code>). Todos estão na biblioteca da Tonal. Adicione na ordem indicada.</div>
+      </div>
+      <div class="config-item">
+        <div class="ci-header"><div class="ci-num">3</div><div class="ci-title">Configurar Peso (Resistance)</div></div>
+        <div class="ci-body">Ative o <code>Smart Weight</code> nas primeiras 2 semanas para a Tonal calibrar sua força. Depois, ajuste manualmente. Regra: se completar todas as reps com boa forma, <strong>aumente 2-5 lbs</strong> no próximo treino.</div>
+      </div>
+      <div class="config-item">
+        <div class="ci-header"><div class="ci-num">4</div><div class="ci-title">Configurar Cadência (Tempo Mode)</div></div>
+        <div class="ci-body">A notação <code>3-1-2</code> = <strong>3s descida</strong> → <strong>1s pausa</strong> → <strong>2s subida</strong>. Em cada exercício → <code>Advanced Settings</code> → <code>Tempo Mode</code> → insira os valores. A máquina força a cadência correta.</div>
+      </div>
+      <div class="config-item">
+        <div class="ci-header"><div class="ci-num">5</div><div class="ci-title">Séries, Reps e Descanso</div></div>
+        <div class="ci-body">Em cada exercício → <code>Sets & Reps</code>. Para ranges (ex: 8-10), comece pelo menor. Quando atingir o maior com boa forma por <strong>2 treinos seguidos</strong>, aumente o peso. Configure <code>Rest Period</code>: <strong>90s</strong> compostos, <strong>45-60s</strong> isoladores.</div>
+      </div>
+      <div class="config-item">
+        <div class="ci-header"><div class="ci-num">6</div><div class="ci-title">Handles e Posicionamento</div></div>
+        <div class="ci-body">Para RDL e Goblet Squat → <code>Smart Handle</code> posição baixa. Para Face Pull e Chop → <code>Rope Handle</code> ou <code>Smart Bar</code>. Ajuste a altura dos braços <strong>antes</strong> de iniciar — siga a animação guia de cada exercício.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;">
+      <div class="card-title">⚡ Modos Especiais da Tonal</div>
+      <div class="modes-grid">
+        <div class="mode-card">
+          <div class="mode-icon">🔽</div>
+          <div class="mode-name">Eccentric</div>
+          <div class="mode-desc">+20% peso na fase negativa. Maximiza hipertrofia.</div>
+          <div class="mode-use">Usar em: Bench Press, Lat Pulldown</div>
+        </div>
+        <div class="mode-card">
+          <div class="mode-icon">🔥</div>
+          <div class="mode-name">Burnout</div>
+          <div class="mode-desc">Reduz peso ao falhar, estende o set automaticamente.</div>
+          <div class="mode-use">Usar em: Lateral Raise, Bicep Curl</div>
+        </div>
+        <div class="mode-card">
+          <div class="mode-icon">⛓️</div>
+          <div class="mode-name">Chains</div>
+          <div class="mode-desc">Resistência cresce ao longo da amplitude do movimento.</div>
+          <div class="mode-use">Usar em: Bench, OHP, Row</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: CADÊNCIA -->
+  <div id="tab-cadencia" class="section">
+    <div class="section-header">
+      <div class="section-icon purple">🧠</div>
+      <div class="section-title">Cadência & Técnica</div>
+    </div>
+    <div class="section-subtitle">Entendendo o tempo sob tensão na Tonal</div>
+
+    <div class="card">
+      <div class="card-title">⏱️ O Que Significa a Cadência</div>
+      <div style="font-size:13px;color:var(--text-secondary);line-height:1.8;">A cadência (Tempo) controla a velocidade de cada fase do movimento. Escrita como <strong style="color:var(--accent)">X-Y-Z</strong>:</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px;">
+        <div style="background:var(--bg-card-alt);border:1px solid var(--border);border-radius:var(--radius-xs);padding:16px;text-align:center;">
+          <div style="font-size:28px;font-weight:900;color:var(--accent);">X</div>
+          <div style="font-size:12px;font-weight:700;margin:4px 0;">Excêntrica</div>
+          <div style="font-size:11px;color:var(--text-muted);">Fase de descida. Onde há mais dano muscular → hipertrofia.</div>
+        </div>
+        <div style="background:var(--bg-card-alt);border:1px solid var(--border);border-radius:var(--radius-xs);padding:16px;text-align:center;">
+          <div style="font-size:28px;font-weight:900;color:var(--accent-blue);">Y</div>
+          <div style="font-size:12px;font-weight:700;margin:4px 0;">Pausa</div>
+          <div style="font-size:11px;color:var(--text-muted);">Isometria no ponto de transição. Elimina momentum.</div>
+        </div>
+        <div style="background:var(--bg-card-alt);border:1px solid var(--border);border-radius:var(--radius-xs);padding:16px;text-align:center;">
+          <div style="font-size:28px;font-weight:900;color:var(--accent-green);">Z</div>
+          <div style="font-size:12px;font-weight:700;margin:4px 0;">Concêntrica</div>
+          <div style="font-size:11px;color:var(--text-muted);">Fase de subida. Contração com controle.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 Cadências do Protocolo</div>
+      <div class="exercise-list">
+        <div class="exercise-item" style="grid-template-columns:1fr auto;">
+          <div class="ex-info"><div class="ex-name">Compostos Pesados</div><div class="ex-muscle">Bench, OHP, Row, Pulldown, RDL, Squat</div></div>
+          <div style="background:var(--accent-glow);padding:8px 16px;border-radius:var(--radius-xs);text-align:center;">
+            <div style="font-size:20px;font-weight:900;color:var(--accent);">3-1-2</div>
+            <div style="font-size:9px;color:var(--text-muted);margin-top:2px;">~6s por rep</div>
+          </div>
+        </div>
+        <div class="exercise-item" style="grid-template-columns:1fr auto;">
+          <div class="ex-info"><div class="ex-name">Isoladores Volume</div><div class="ex-muscle">Incline Press, Tricep, Bicep, Crunch, Chop</div></div>
+          <div style="background:rgba(59,130,246,0.1);padding:8px 16px;border-radius:var(--radius-xs);text-align:center;">
+            <div style="font-size:20px;font-weight:900;color:var(--accent-blue);">2-1-2</div>
+            <div style="font-size:9px;color:var(--text-muted);margin-top:2px;">~5s por rep</div>
+          </div>
+        </div>
+        <div class="exercise-item" style="grid-template-columns:1fr auto;">
+          <div class="ex-info"><div class="ex-name">Isoladores Excêntricos</div><div class="ex-muscle">Lateral Raise, Face Pull, Reverse Fly</div></div>
+          <div style="background:rgba(34,197,94,0.1);padding:8px 16px;border-radius:var(--radius-xs);text-align:center;">
+            <div style="font-size:20px;font-weight:900;color:var(--accent-green);">2-1-3</div>
+            <div style="font-size:9px;color:var(--text-muted);margin-top:2px;">~6s por rep</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">💡 Por Que Cadência Importa</div>
+      <div style="font-size:13px;color:var(--text-secondary);line-height:1.8;">
+        <strong style="color:var(--text);">Tempo sob tensão (TUT)</strong> é o principal driver de hipertrofia na Tonal. Com cadência controlada, você gera mais estímulo com menos peso — protegendo articulações (importante aos 41 anos) e maximizando cada rep.<br><br>
+        <strong style="color:var(--text);">A Tonal força a cadência:</strong> se você tentar acelerar, a resistência digital "segura" o cabo. Isso elimina trapaça e garante que cada rep conta.
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="va-logo-sm">VA</div>
+    <div class="footer-brand">VITOR ALVES</div>
+    <div class="footer-sub">MENTORIA 40+</div>
+    <div class="footer-desc">Estratégia Metabólica · Peptídeos · Prescrição de Treino</div>
+    <div class="footer-desc" style="margin-top:8px;">Protocolo elaborado em 21/02/2026 · Documento confidencial</div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <button class="nav-item active" onclick="switchTab('overview')"><span class="nav-icon">📊</span><span class="nav-label">Geral</span></button>
+  <button class="nav-item" onclick="switchTab('push')"><span class="nav-icon">🅰️</span><span class="nav-label">Push</span></button>
+  <button class="nav-item" onclick="switchTab('pull')"><span class="nav-icon">🅱️</span><span class="nav-label">Pull</span></button>
+  <button class="nav-item" onclick="switchTab('config')"><span class="nav-icon">⚙️</span><span class="nav-label">Config</span></button>
+  <button class="nav-item" onclick="switchTab('cadencia')"><span class="nav-icon">🧠</span><span class="nav-label">Cadência</span></button>
+</div>
+
+<script>
+function switchTab(tabId) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+  const map = { overview:0, push:1, pull:2, config:3, cadencia:4 };
+  document.querySelectorAll('.nav-item')[map[tabId]].classList.add('active');
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+</script>
+
+</body>
+</html>
